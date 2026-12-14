@@ -165,9 +165,9 @@
   <script>
     (function () {
       // ============================================================
-      // ⚙️ ตั้งค่าข้อมูลพอร์ทัลทั้งหมดที่นี่ (เพิ่ม/แก้ไขระบบได้ทันที)
-      // - ใส่ iconPng: './icons/xxx.png' เพื่อใช้รูป .png ของแต่ละระบบ
-      // - ถ้าไม่ใส่ iconPng หรือโหลดไฟล์ไม่สำเร็จ จะใช้ไอคอน SVG เดิมแทนอัตโนมัติ
+      // ⚙️ ตั้งค่าข้อมูลพอร์ทัลทั้งหมดที่นี่
+      // - ใส่ iconPng: './icons/xxx.png' (หรือ URL เต็มของไฟล์ .png)
+      // - ถ้าไม่ใส่ หรือไฟล์โหลดไม่ได้ จะแสดงไอคอน SVG เดิมให้อัตโนมัติ
       // ============================================================
       var PORTAL_CONFIG = {
         announcement: 'แนะนำ: บนมือถือสามารถกดปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม" เพื่อเก็บหน้าพอร์ทัลนี้ไว้เข้าใช้งานระบบต่างๆ ได้ทันที',
@@ -179,8 +179,6 @@
           { id: 'admin',      label: 'บริหารและบุคคล' }
         ],
 
-        // status: 'live' (พร้อมใช้) | 'uat' (ทดสอบ) | 'soon' (เร็วๆ นี้ - กดไม่ได้)
-        // color: 'teal' | 'amber' | 'blue' | 'emerald' | 'purple' | 'rose' | 'slate'
         apps: [
           {
             id: 'qc-prod',
@@ -217,7 +215,7 @@
             url: '#',
             status: 'soon',
             color: 'blue',
-            iconPng: '', // ยังไม่มีรูป .png -> ใช้ไอคอน SVG เดิม
+            iconPng: '',
             icon: 'cube'
           },
           {
@@ -259,7 +257,6 @@
         ]
       };
 
-      // ชุดสีไอคอนและป้ายสถานะ
       var COLOR_MAP = {
         teal:    { bg: 'bg-teal-50',    text: 'text-teal-700',    ring: 'ring-teal-200/70' },
         amber:   { bg: 'bg-amber-50',   text: 'text-amber-700',   ring: 'ring-amber-200/70' },
@@ -286,46 +283,53 @@
       };
 
       function escapeAttr(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
       }
 
-      // แสดงไอคอน .png ถ้ามี และ fallback เป็น SVG เดิมเมื่อยังไม่มีรูปหรือโหลดรูปไม่สำเร็จ
+      // เรนเดอร์รูป .png และ fallback เป็น SVG เดิมอย่างปลอดภัยเมื่อไม่มีรูปหรือโหลดไม่ได้
       function renderAppIcon(app, c, iconPath) {
-        var fallbackSvg =
-          '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
-            iconPath +
-          '</svg>';
+        var svgBox =
+          '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
+            '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
+              iconPath +
+            '</svg>' +
+          '</div>';
 
-        if (app.iconPng && String(app.iconPng).trim() !== '') {
-          return (
-            '<div class="w-14 h-14 rounded-2xl bg-white ring-1 ' + c.ring + ' shadow-xs p-1.5 grid place-items-center flex-none overflow-hidden group-hover:scale-105 transition-transform">' +
-              '<img src="' + escapeAttr(app.iconPng.trim()) + '" alt="' + escapeAttr(app.name) + '" ' +
-                'class="w-full h-full object-contain rounded-xl" ' +
-                'onerror="this.parentElement.outerHTML=\'<div class=\\\'w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform\\\'>' + fallbackSvg.replace(/'/g, "\\'") + '</div>\';">' +
-            '</div>'
-          );
+        var pngPath = app.iconPng ? String(app.iconPng).trim() : '';
+        if (!pngPath) {
+          return svgBox;
         }
 
         return (
-          '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
-            fallbackSvg +
+          '<div class="flex-none">' +
+            '<div class="w-14 h-14 rounded-2xl bg-white ring-1 ' + c.ring + ' shadow-xs p-1.5 grid place-items-center overflow-hidden group-hover:scale-105 transition-transform">' +
+              '<img src="' + escapeAttr(pngPath) + '" alt="' + escapeAttr(app.name) + '" ' +
+                'class="w-full h-full object-contain rounded-xl" ' +
+                'onerror="this.parentElement.style.display=\'none\';this.parentElement.nextElementSibling.style.display=\'grid\';">' +
+            '</div>' +
+            '<div style="display:none;" class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' place-items-center group-hover:scale-105 transition-transform">' +
+              '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
+                iconPath +
+              '</svg>' +
+            '</div>' +
           '</div>'
         );
       }
 
-      // State
       var activeCategory = 'all';
       var searchQuery = '';
       var incomingParams = new URLSearchParams(window.location.search);
 
-      // Elements
       var tabsEl = document.getElementById('categoryTabs');
       var gridEl = document.getElementById('appGrid');
       var emptyEl = document.getElementById('emptyState');
       var countEl = document.getElementById('resultCount');
       var searchEl = document.getElementById('searchInput');
 
-      // แสดงปี / นาฬิกา / คำทักทาย
       document.getElementById('yr').textContent = new Date().getFullYear();
 
       function updateClock() {
@@ -339,13 +343,11 @@
       updateClock();
       setInterval(updateClock, 30000);
 
-      // ประกาศบริษัท
       if (PORTAL_CONFIG.announcement) {
         document.getElementById('announcementText').textContent = PORTAL_CONFIG.announcement;
         document.getElementById('announcementBox').classList.remove('hidden');
       }
 
-      // แสดงแถบแจ้งเตือนถ้ามีพารามิเตอร์แนบมา เช่น ?jobId=...
       if (Array.from(incomingParams.keys()).length > 0) {
         var jobId = incomingParams.get('jobId');
         if (jobId) {
@@ -430,7 +432,6 @@
         }).join('');
       }
 
-      // Events
       tabsEl.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-cat]');
         if (!btn) return;
