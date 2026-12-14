@@ -290,11 +290,11 @@
           .replace(/>/g, '&gt;');
       }
 
-      // เรนเดอร์รูป .png และ fallback เป็น SVG เดิมอย่างปลอดภัยเมื่อไม่มีรูปหรือโหลดไม่ได้
+      // ขยายกล่องรูป .png เป็น w-20 h-20 (80x80px) และ fallback เป็น SVG เดิมเมื่อไม่มีรูปหรือโหลดไม่ได้
       function renderAppIcon(app, c, iconPath) {
         var svgBox =
-          '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
-            '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
+          '<div class="w-14 h-14 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
+            '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
               iconPath +
             '</svg>' +
           '</div>';
@@ -306,13 +306,13 @@
 
         return (
           '<div class="flex-none">' +
-            '<div class="w-14 h-14 rounded-2xl bg-white ring-1 ' + c.ring + ' shadow-xs p-1.5 grid place-items-center overflow-hidden group-hover:scale-105 transition-transform">' +
+            '<div class="w-20 h-20 rounded-2xl bg-white ring-1 ' + c.ring + ' shadow-xs p-1 grid place-items-center overflow-hidden group-hover:scale-105 transition-transform">' +
               '<img src="' + escapeAttr(pngPath) + '" alt="' + escapeAttr(app.name) + '" ' +
                 'class="w-full h-full object-contain rounded-xl" ' +
                 'onerror="this.parentElement.style.display=\'none\';this.parentElement.nextElementSibling.style.display=\'grid\';">' +
             '</div>' +
-            '<div style="display:none;" class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' place-items-center group-hover:scale-105 transition-transform">' +
-              '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
+            '<div style="display:none;" class="w-14 h-14 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' place-items-center group-hover:scale-105 transition-transform">' +
+              '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
                 iconPath +
               '</svg>' +
             '</div>' +
