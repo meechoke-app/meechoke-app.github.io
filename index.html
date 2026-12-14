@@ -174,8 +174,7 @@
           { id: 'all',        label: 'ทั้งหมด' },
           { id: 'operations', label: 'ปฏิบัติการและผลิต' },
           { id: 'warehouse',  label: 'คลังและซ่อมบำรุง' },
-          { id: 'admin',      label: 'บริหารและบุคคล' },
-          { id: 'uat',        label: 'ระบบทดสอบ (UAT)' }
+          { id: 'admin',      label: 'บริหารและบุคคล' }
         ],
 
         // status: 'live' (พร้อมใช้) | 'uat' (ทดสอบ) | 'soon' (เร็วๆ นี้ - กดไม่ได้)
@@ -191,18 +190,6 @@
             status: 'live',
             color: 'teal',
             icon: 'shield-check',
-            forwardParams: true
-          },
-          {
-            id: 'qc-uat',
-            category: 'uat',
-            name: 'ระบบตรวจ QC (เวอร์ชันทดสอบ)',
-            subtitle: 'QC System UAT',
-            desc: 'สภาพแวดล้อมสำหรับทดสอบฟีเจอร์ใหม่และการทำงานของระบบ QC ก่อนขึ้นใช้งานจริง',
-            url: 'https://markqcc.github.io/mck-qc-app-uat/',
-            status: 'uat',
-            color: 'amber',
-            icon: 'beaker',
             forwardParams: true
           },
           {
