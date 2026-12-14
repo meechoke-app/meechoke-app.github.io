@@ -166,6 +166,8 @@
     (function () {
       // ============================================================
       // ⚙️ ตั้งค่าข้อมูลพอร์ทัลทั้งหมดที่นี่ (เพิ่ม/แก้ไขระบบได้ทันที)
+      // - ใส่ iconPng: './icons/xxx.png' เพื่อใช้รูป .png ของแต่ละระบบ
+      // - ถ้าไม่ใส่ iconPng หรือโหลดไฟล์ไม่สำเร็จ จะใช้ไอคอน SVG เดิมแทนอัตโนมัติ
       // ============================================================
       var PORTAL_CONFIG = {
         announcement: 'แนะนำ: บนมือถือสามารถกดปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม" เพื่อเก็บหน้าพอร์ทัลนี้ไว้เข้าใช้งานระบบต่างๆ ได้ทันที',
@@ -189,6 +191,7 @@
             url: 'https://meechoke-app.github.io/mck-qc-app/',
             status: 'live',
             color: 'teal',
+            iconPng: './icons/qc-prod.png',
             icon: 'shield-check',
             forwardParams: true
           },
@@ -201,6 +204,7 @@
             url: 'https://script.google.com/a/macros/meechoke.com/s/AKfycbwRI6IwdrUfJFVW60rVn6ehRZZy0zlfpIIy-_qmEVch7AHaC0BUZSNfb_I_rf0IEphn8A/exec',
             status: 'live',
             color: 'amber',
+            iconPng: './icons/truck.png',
             icon: 'beaker',
             forwardParams: true
           },
@@ -213,6 +217,7 @@
             url: '#',
             status: 'soon',
             color: 'blue',
+            iconPng: '', // ยังไม่มีรูป .png -> ใช้ไอคอน SVG เดิม
             icon: 'cube'
           },
           {
@@ -224,6 +229,7 @@
             url: 'https://script.google.com/a/macros/meechoke.com/s/AKfycbwMPSpi1XujqRiYMh53067BhceuCqJj4limhdDlmgNwxJqtbGBPzO9gKU1QxXaG-kBm/exec',
             status: 'live',
             color: 'rose',
+            iconPng: './icons/maintenance.png',
             icon: 'wrench'
           },
           {
@@ -235,6 +241,7 @@
             url: '#',
             status: 'soon',
             color: 'emerald',
+            iconPng: '',
             icon: 'users'
           },
           {
@@ -246,6 +253,7 @@
             url: '#',
             status: 'soon',
             color: 'purple',
+            iconPng: '',
             icon: 'document'
           }
         ]
@@ -276,6 +284,34 @@
         'users':        '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
         'document':     '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>'
       };
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+
+      // แสดงไอคอน .png ถ้ามี และ fallback เป็น SVG เดิมเมื่อยังไม่มีรูปหรือโหลดรูปไม่สำเร็จ
+      function renderAppIcon(app, c, iconPath) {
+        var fallbackSvg =
+          '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' +
+            iconPath +
+          '</svg>';
+
+        if (app.iconPng && String(app.iconPng).trim() !== '') {
+          return (
+            '<div class="w-14 h-14 rounded-2xl bg-white ring-1 ' + c.ring + ' shadow-xs p-1.5 grid place-items-center flex-none overflow-hidden group-hover:scale-105 transition-transform">' +
+              '<img src="' + escapeAttr(app.iconPng.trim()) + '" alt="' + escapeAttr(app.name) + '" ' +
+                'class="w-full h-full object-contain rounded-xl" ' +
+                'onerror="this.parentElement.outerHTML=\'<div class=\\\'w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform\\\'>' + fallbackSvg.replace(/'/g, "\\'") + '</div>\';">' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
+            fallbackSvg +
+          '</div>'
+        );
+      }
 
       // State
       var activeCategory = 'all';
@@ -366,7 +402,7 @@
           var st = STATUS_MAP[app.status] || STATUS_MAP.live;
           var iconPath = ICONS[app.icon] || ICONS['cube'];
           var isSoon = app.status === 'soon' || !app.url || app.url === '#';
-          var href = buildUrl(app);
+          var href = escapeAttr(buildUrl(app));
 
           var actionHtml = isSoon
             ? '<div class="w-full h-11 px-4 rounded-xl bg-slate-100 text-slate-400 text-sm font-semibold flex items-center justify-center gap-2 cursor-not-allowed select-none">กำลังพัฒนา</div>'
@@ -379,9 +415,7 @@
             '<article class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-lg hover:shadow-slate-200/60 hover:border-brand-500/40 transition-all duration-200 flex flex-col justify-between gap-5 min-w-0 ' + (isSoon ? 'opacity-80' : '') + '">' +
               '<div class="min-w-0">' +
                 '<div class="flex items-start justify-between gap-3 mb-4">' +
-                  '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
-                    '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' + iconPath + '</svg>' +
-                  '</div>' +
+                  renderAppIcon(app, c, iconPath) +
                   '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ' + st.cls + ' flex-none">' +
                     '<span class="w-1.5 h-1.5 rounded-full ' + st.dot + '"></span>' + st.label +
                   '</span>' +
