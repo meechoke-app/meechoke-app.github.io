@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MCK Workspace | ศูนย์รวมระบบงาน บริษัท มีโชครุ่งเรืองกิจ จำกัด</title>
+  <!-- Favicon & Mobile Home Screen Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23091E24'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23E5A922'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23091E24'%3E%E0%B8%A1%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="theme-color" content="#091E24">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Noto Sans Thai', 'sans-serif'] },
+          colors: {
+            brand: {
+              950: '#091E24',
+              900: '#0F2E36',
+              800: '#16424D',
+              600: '#1E6B7B',
+              500: '#268496',
+              100: '#E0F2F5',
+              50:  '#F2FAFB'
+            },
+            accent: '#E5A922'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #F4F7F9;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <nav class="sticky top-0 z-30 bg-brand-950/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- โลโก้บริษัท -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-[#C88A12] text-brand-950 font-extrabold text-xl grid place-items-center shadow-lg shadow-accent/20 flex-none">
+          ม
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-white text-[15px] sm:text-base tracking-tight truncate">MCK Workspace</span>
+            <span class="hidden sm:inline-block text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-brand-100 border border-white/10">Portal</span>
+          </div>
+          <p class="text-[11.5px] text-slate-400 truncate">บริษัท มีโชครุ่งเรืองกิจ จำกัด</p>
+        </div>
+      </div>
+
+      <!-- เวลาปัจจุบัน (แสดงบนจอแท็บเล็ตขึ้นไป) -->
+      <div class="flex items-center gap-3 flex-none">
+        <div class="hidden md:flex flex-col items-end text-right">
+          <span id="liveClock" class="text-sm font-bold text-white tabular-nums leading-tight">--:--</span>
+          <span id="liveDate" class="text-[11px] text-slate-400">--</span>
+        </div>
+        <div class="h-8 px-3 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-[11.5px] font-semibold text-emerald-300">ระบบปกติ</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO & SEARCH SECTION ================= -->
+  <header class="relative bg-gradient-to-b from-brand-950 via-brand-900 to-brand-800 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+    <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 bottom-0 w-72 h-72 rounded-full bg-brand-500/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-10 sm:pb-14">
+      <div class="max-w-2xl">
+        <p id="greetingText" class="text-accent font-semibold text-sm sm:text-[15px] mb-1.5">ยินดีต้อนรับสู่พอร์ทัลกลาง</p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-2.5">
+          ศูนย์รวมระบบงานทั้งหมดของบริษัท
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          เลือกระบบงานที่ต้องการเข้าใช้งานได้จากหน้าเดียว ทุกปุ่มจะเปิดในแท็บใหม่เพื่อให้สลับงานได้สะดวก
+        </p>
+      </div>
+
+      <!-- แจ้งเตือนเมื่อมี Query Parameter แนบมา เช่น ?jobId=... -->
+      <div id="paramBanner" class="hidden mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent/15 border border-accent/40 text-[#FDE68A] text-xs sm:text-sm font-medium">
+        <svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="paramBannerText">พบรหัสงานแนบมากับลิงก์ จะส่งต่อให้ระบบปลายทางอัตโนมัติ</span>
+      </div>
+
+      <!-- กล่องค้นหา -->
+      <div class="mt-6 max-w-xl">
+        <div class="relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="ค้นหาระบบงาน เช่น QC, ประกอบ, คลัง, เอกสาร, ทดสอบ..."
+            class="w-full h-12 pl-12 pr-4 rounded-2xl bg-white/95 text-slate-900 placeholder-slate-400 text-sm sm:text-[15px] shadow-xl shadow-black/15 border border-white/20 focus:outline-none focus:ring-4 focus:ring-accent/40 transition">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 -mt-5 pb-14 relative z-10">
+
+    <!-- แถบประกาศสั้นๆ ของบริษัท (ซ่อนได้ถ้าไม่มีประกาศ) -->
+    <div id="announcementBox" class="hidden mb-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 py-3 flex items-center gap-3">
+      <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold flex-none">ประกาศ</span>
+      <p id="announcementText" class="text-xs sm:text-sm text-slate-700 font-medium truncate flex-1"></p>
+    </div>
+
+    <!-- แถบหมวดหมู่ (Category Pills) -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-2 mb-6 flex items-center justify-between gap-3">
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5 flex-1"></div>
+      <span id="resultCount" class="hidden sm:inline-block text-xs font-semibold text-slate-400 px-3 flex-none">0 ระบบ</span>
+    </div>
+
+    <!-- กริดรายการระบบงาน -->
+    <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+    <!-- กรณีค้นหาไม่พบ -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 py-14 px-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto mb-3 grid place-items-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </div>
+      <p class="font-bold text-slate-700 text-base">ไม่พบระบบที่ค้นหา</p>
+      <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหา หรือเลือกดูจากหมวดหมู่ "ทั้งหมด"</p>
+      <button id="resetFilterBtn" type="button" class="mt-4 h-9 px-4 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800 transition">
+        แสดงระบบทั้งหมด
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <p>© <span id="yr"></span> บริษัท มีโชครุ่งเรืองกิจ จำกัด • Internal Systems Portal</p>
+      <p class="text-slate-400">หากพบปัญหาการใช้งาน กรุณาติดต่อฝ่ายไอที / ผู้ดูแลระบบ</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ============================================================
+      // ⚙️ ตั้งค่าข้อมูลพอร์ทัลทั้งหมดที่นี่ (เพิ่ม/แก้ไขระบบได้ทันที)
+      // ============================================================
+      var PORTAL_CONFIG = {
+        announcement: 'แนะนำ: บนมือถือสามารถกดปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม" เพื่อเก็บหน้าพอร์ทัลนี้ไว้เข้าใช้งานระบบต่างๆ ได้ทันที',
+
+        categories: [
+          { id: 'all',        label: 'ทั้งหมด' },
+          { id: 'operations', label: 'ปฏิบัติการและผลิต' },
+          { id: 'warehouse',  label: 'คลังและซ่อมบำรุง' },
+          { id: 'admin',      label: 'บริหารและบุคคล' },
+          { id: 'uat',        label: 'ระบบทดสอบ (UAT)' }
+        ],
+
+        // status: 'live' (พร้อมใช้) | 'uat' (ทดสอบ) | 'soon' (เร็วๆ นี้ - กดไม่ได้)
+        // color: 'teal' | 'amber' | 'blue' | 'emerald' | 'purple' | 'rose' | 'slate'
+        apps: [
+          {
+            id: 'qc-prod',
+            category: 'operations',
+            name: 'ระบบตรวจ QC และงานประกอบ',
+            subtitle: 'QC & Assembly System',
+            desc: 'บันทึกผลตรวจสภาพรถก่อนส่งมอบ ติดตามความคืบหน้าไลน์ประกอบ และอนุมัติใบงาน',
+            url: 'https://meechoke-app.github.io/mck-qc-app/',
+            status: 'live',
+            color: 'teal',
+            icon: 'shield-check',
+            forwardParams: true
+          },
+          {
+            id: 'qc-uat',
+            category: 'uat',
+            name: 'ระบบตรวจ QC (เวอร์ชันทดสอบ)',
+            subtitle: 'QC System UAT',
+            desc: 'สภาพแวดล้อมสำหรับทดสอบฟีเจอร์ใหม่และการทำงานของระบบ QC ก่อนขึ้นใช้งานจริง',
+            url: 'https://markqcc.github.io/mck-qc-app-uat/',
+            status: 'uat',
+            color: 'amber',
+            icon: 'beaker',
+            forwardParams: true
+          },
+          {
+            id: 'inventory',
+            category: 'warehouse',
+            name: 'ระบบคลังอะไหล่และเบิกจ่าย',
+            subtitle: 'Inventory & Spare Parts',
+            desc: 'ตรวจสอบสต็อกอะไหล่ บันทึกการเบิก-รับวัสดุอุปกรณ์ประจำไลน์ผลิต',
+            url: '#',
+            status: 'soon',
+            color: 'blue',
+            icon: 'cube'
+          },
+          {
+            id: 'maintenance',
+            category: 'warehouse',
+            name: 'ระบบแจ้งซ่อม IT และส่วนกลาง ',
+            subtitle: 'Maintenance Request',
+            desc: 'แจ้งซ่อมเครื่องจักร เครื่องมือช่าง และติดตามสถานะการซ่อมบำรุงภายใน',
+            url: 'https://script.google.com/a/macros/meechoke.com/s/AKfycbwMPSpi1XujqRiYMh53067BhceuCqJj4limhdDlmgNwxJqtbGBPzO9gKU1QxXaG-kBm/exec',
+            status: 'live',
+            color: 'rose',
+            icon: 'wrench'
+          },
+          {
+            id: 'hr-portal',
+            category: 'admin',
+            name: 'ระบบลางานและข้อมูลพนักงาน',
+            subtitle: 'HR & Leave Management',
+            desc: 'ยื่นใบลา ตรวจสอบสิทธิ์วันหยุด และดูประกาศระเบียบภายในบริษัท',
+            url: '#',
+            status: 'soon',
+            color: 'emerald',
+            icon: 'users'
+          },
+          {
+            id: 'docs-sop',
+            category: 'admin',
+            name: 'ศูนย์รวมคู่มือและแบบฟอร์ม',
+            subtitle: 'Documents & SOP',
+            desc: 'รวมเอกสารมาตรฐานการทำงาน (WI/SOP) แบบฟอร์มกลาง และเอกสารดาวน์โหลด',
+            url: '#',
+            status: 'soon',
+            color: 'purple',
+            icon: 'document'
+          }
+        ]
+      };
+
+      // ชุดสีไอคอนและป้ายสถานะ
+      var COLOR_MAP = {
+        teal:    { bg: 'bg-teal-50',    text: 'text-teal-700',    ring: 'ring-teal-200/70' },
+        amber:   { bg: 'bg-amber-50',   text: 'text-amber-700',   ring: 'ring-amber-200/70' },
+        blue:    { bg: 'bg-sky-50',     text: 'text-sky-700',     ring: 'ring-sky-200/70' },
+        emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', ring: 'ring-emerald-200/70' },
+        purple:  { bg: 'bg-purple-50',  text: 'text-purple-700',  ring: 'ring-purple-200/70' },
+        rose:    { bg: 'bg-rose-50',    text: 'text-rose-700',    ring: 'ring-rose-200/70' },
+        slate:   { bg: 'bg-slate-100',  text: 'text-slate-700',   ring: 'ring-slate-200/70' }
+      };
+
+      var STATUS_MAP = {
+        live: { label: 'พร้อมใช้งาน', dot: 'bg-emerald-500', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        uat:  { label: 'ทดสอบ (UAT)', dot: 'bg-amber-500',   cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        soon: { label: 'เร็วๆ นี้',     dot: 'bg-slate-400',   cls: 'bg-slate-100 text-slate-500 border-slate-200' }
+      };
+
+      var ICONS = {
+        'shield-check': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
+        'beaker':       '<path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>',
+        'cube':         '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
+        'wrench':       '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        'users':        '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        'document':     '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>'
+      };
+
+      // State
+      var activeCategory = 'all';
+      var searchQuery = '';
+      var incomingParams = new URLSearchParams(window.location.search);
+
+      // Elements
+      var tabsEl = document.getElementById('categoryTabs');
+      var gridEl = document.getElementById('appGrid');
+      var emptyEl = document.getElementById('emptyState');
+      var countEl = document.getElementById('resultCount');
+      var searchEl = document.getElementById('searchInput');
+
+      // แสดงปี / นาฬิกา / คำทักทาย
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      function updateClock() {
+        var now = new Date();
+        var h = now.getHours();
+        var greet = h < 12 ? 'สวัสดีตอนเช้า' : (h < 17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น');
+        document.getElementById('greetingText').textContent = greet + ' • ยินดีต้อนรับสู่ MCK Workspace';
+        document.getElementById('liveClock').textContent = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+        document.getElementById('liveDate').textContent = now.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // ประกาศบริษัท
+      if (PORTAL_CONFIG.announcement) {
+        document.getElementById('announcementText').textContent = PORTAL_CONFIG.announcement;
+        document.getElementById('announcementBox').classList.remove('hidden');
+      }
+
+      // แสดงแถบแจ้งเตือนถ้ามีพารามิเตอร์แนบมา เช่น ?jobId=...
+      if (Array.from(incomingParams.keys()).length > 0) {
+        var jobId = incomingParams.get('jobId');
+        if (jobId) {
+          document.getElementById('paramBannerText').textContent = 'พบรหัสใบงาน ' + jobId + ' — กดเลือกระบบ QC เพื่อเปิดใบงานนี้ในแท็บใหม่ทันที';
+        }
+        document.getElementById('paramBanner').classList.remove('hidden');
+      }
+
+      function buildUrl(app) {
+        if (!app.url || app.url === '#') return '#';
+        try {
+          var u = new URL(app.url);
+          if (app.forwardParams) {
+            incomingParams.forEach(function (val, key) {
+              u.searchParams.set(key, val);
+            });
+          }
+          return u.toString();
+        } catch (e) {
+          return app.url;
+        }
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = PORTAL_CONFIG.categories.map(function (cat) {
+          var isActive = cat.id === activeCategory;
+          var cls = isActive
+            ? 'bg-brand-900 text-white shadow-sm'
+            : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900';
+          return '<button type="button" data-cat="' + cat.id + '" class="h-9 px-4 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ' + cls + '">' + cat.label + '</button>';
+        }).join('');
+      }
+
+      function renderApps() {
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = PORTAL_CONFIG.apps.filter(function (app) {
+          var matchCat = (activeCategory === 'all') || (app.category === activeCategory);
+          var text = (app.name + ' ' + app.subtitle + ' ' + app.desc).toLowerCase();
+          var matchSearch = !q || text.indexOf(q) > -1;
+          return matchCat && matchSearch;
+        });
+
+        countEl.textContent = filtered.length + ' ระบบ';
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        gridEl.innerHTML = filtered.map(function (app) {
+          var c = COLOR_MAP[app.color] || COLOR_MAP.teal;
+          var st = STATUS_MAP[app.status] || STATUS_MAP.live;
+          var iconPath = ICONS[app.icon] || ICONS['cube'];
+          var isSoon = app.status === 'soon' || !app.url || app.url === '#';
+          var href = buildUrl(app);
+
+          var actionHtml = isSoon
+            ? '<div class="w-full h-11 px-4 rounded-xl bg-slate-100 text-slate-400 text-sm font-semibold flex items-center justify-center gap-2 cursor-not-allowed select-none">กำลังพัฒนา</div>'
+            : '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="w-full h-11 px-4 rounded-xl bg-brand-900 hover:bg-brand-800 active:scale-[0.99] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all">' +
+                '<span>เข้าใช้งานระบบ</span>' +
+                '<svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>' +
+              '</a>';
+
+          return (
+            '<article class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-lg hover:shadow-slate-200/60 hover:border-brand-500/40 transition-all duration-200 flex flex-col justify-between gap-5 min-w-0 ' + (isSoon ? 'opacity-80' : '') + '">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-start justify-between gap-3 mb-4">' +
+                  '<div class="w-12 h-12 rounded-2xl ' + c.bg + ' ' + c.text + ' ring-1 ' + c.ring + ' grid place-items-center flex-none group-hover:scale-105 transition-transform">' +
+                    '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">' + iconPath + '</svg>' +
+                  '</div>' +
+                  '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ' + st.cls + ' flex-none">' +
+                    '<span class="w-1.5 h-1.5 rounded-full ' + st.dot + '"></span>' + st.label +
+                  '</span>' +
+                '</div>' +
+                '<h2 class="text-[17px] font-bold text-slate-900 leading-snug truncate">' + app.name + '</h2>' +
+                '<p class="text-[12px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5 truncate">' + app.subtitle + '</p>' +
+                '<p class="text-[13.5px] text-slate-600 leading-relaxed mt-2.5">' + app.desc + '</p>' +
+              '</div>' +
+              '<div>' + actionHtml + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Events
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-cat');
+        renderTabs();
+        renderApps();
+      });
+
+      searchEl.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderApps();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', function () {
+        activeCategory = 'all';
+        searchQuery = '';
+        searchEl.value = '';
+        renderTabs();
+        renderApps();
+      });
+
+      renderTabs();
+      renderApps();
+    })();
+  </script>
+</body>
+</html>
